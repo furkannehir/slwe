@@ -4,26 +4,29 @@ Test Suite: Skipping Mechanism under Diverse Non-Stationary Data
 Each scenario constructs a sequence where a specific conditional probability
 P(next | context) undergoes a known ground-truth shift, letting us measure
 how quickly Standard SLWE vs. Skipping SLWE adapts.
+
+Metrics are computed using integral-based comparison (IAE, ISE, Transition IAE)
+and visualised with shaded error regions.
 """
 
 import sys
 import io
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 from slwe_skipping import KOrderSLWESkip
 from kth_order_slwe import KOrderSLWE
 import matplotlib.pyplot as plt
 import numpy as np
+from integral_comparison import compute_all_metrics
 
 
 # ─────────────────────────────────────────────────────────
 # Helpers
 # ─────────────────────────────────────────────────────────
 
-def run_comparison(sequence, num_states, order, lambda_param, epsilon, context, target_state):
+def run_comparison(sequence, num_states, order, lambda_param, lookback_window, context, target_state, threshold):
     """Run both estimators on `sequence` and track P(target_state | context)."""
     slwe_std = KOrderSLWE(num_states, order, lambda_param)
-    slwe_skip = KOrderSLWESkip(num_states, order, lambda_param, epsilon)
+    slwe_skip = KOrderSLWESkip(num_states, order, lambda_param, lookback_window, threshold)
 
     h_std, h_skip = [], []
     for state in sequence:
@@ -34,14 +37,6 @@ def run_comparison(sequence, num_states, order, lambda_param, epsilon, context, 
         h_skip.append(p_skip[coord])
 
     return np.array(h_std), np.array(h_skip)
-
-
-def calc_regret(h_std, h_skip, true_probs, shift_idx, window=150):
-    """Cumulative absolute error in a window after the shift point."""
-    end = min(shift_idx + window, len(h_std))
-    std_err  = np.sum(np.abs(h_std[shift_idx:end]  - true_probs[shift_idx:end]))
-    skip_err = np.sum(np.abs(h_skip[shift_idx:end] - true_probs[shift_idx:end]))
-    return std_err, skip_err
 
 
 def build_weighted_block(patterns, weights, length):
@@ -234,12 +229,14 @@ SCENARIOS = [
 NUM_STATES   = 4
 ORDER        = 2
 LAMBDA_PARAM = 0.02
-EPSILON      = 50
+LOOKBACK_W   = 50
 CONTEXT      = (2, 1)
 TARGET       = 3
-
+THRESHOLD    = 0.05
 
 if __name__ == "__main__":
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
     fig, axes = plt.subplots(3, 2, figsize=(16, 18))
     axes = axes.flatten()
 
@@ -249,34 +246,46 @@ if __name__ == "__main__":
         seq, true_p, title = build_scenario()
 
         h_std, h_skip = run_comparison(
-            seq, NUM_STATES, ORDER, LAMBDA_PARAM, EPSILON, CONTEXT, TARGET
+            seq, NUM_STATES, ORDER, LAMBDA_PARAM, LOOKBACK_W, CONTEXT, TARGET, THRESHOLD
         )
 
-        # ── Regret at every shift point (rough: wherever true_p changes) ──
-        shift_points = np.where(np.diff(true_p) != 0)[0] + 1
-        total_regret_std = 0
-        total_regret_skip = 0
-        for sp in shift_points[:5]:  # cap at first 5 to keep it sane
-            rs, rk = calc_regret(h_std, h_skip, true_p, sp, window=150)
-            total_regret_std += rs
-            total_regret_skip += rk
+        # ── Compute integral-based metrics ──
+        metrics = compute_all_metrics(h_std, h_skip, true_p, window=150)
 
-        # Overall MAE
-        mae_std  = np.mean(np.abs(h_std  - true_p))
-        mae_skip = np.mean(np.abs(h_skip - true_p))
+        summary_rows.append((
+            title,
+            metrics["iae_std"],  metrics["iae_skip"],  metrics["iae_improvement"],
+            metrics["ise_std"],  metrics["ise_skip"],  metrics["ise_improvement"],
+            metrics["tiae_std"], metrics["tiae_skip"], metrics["tiae_improvement"],
+        ))
 
-        summary_rows.append((title, mae_std, mae_skip, total_regret_std, total_regret_skip))
-
-        # ── Plot ──
+        # ── Plot with shaded error regions ──
         ax = axes[idx]
         steps = np.arange(len(seq))
+
+        # Shaded error areas (drawn first so they sit behind the lines)
+        ax.fill_between(steps, h_std,  true_p, alpha=0.12, color='blue',  label='_nolegend_')
+        ax.fill_between(steps, h_skip, true_p, alpha=0.12, color='red',   label='_nolegend_')
+
+        # Main curves
         ax.plot(steps, true_p, color='green', alpha=0.35, linewidth=3, label='True P')
         ax.plot(steps, h_std,  color='blue',  alpha=0.7,  linewidth=1.5, label='Standard SLWE')
-        ax.plot(steps, h_skip, color='red',   alpha=0.7,  linewidth=1.5, linestyle='--', label='Skipping (ε={})'.format(EPSILON))
+        ax.plot(steps, h_skip, color='red',   alpha=0.7,  linewidth=1.5, linestyle='--',
+                label='Skipping (ε={})'.format(LOOKBACK_W))
 
         # Mark shift points
+        shift_points = np.where(np.diff(true_p) != 0)[0] + 1
         for sp in shift_points[:10]:
             ax.axvline(x=sp, color='black', linestyle=':', alpha=0.25)
+
+        # IAE annotation
+        ax.text(
+            0.02, 0.02,
+            f"IAE  Std: {metrics['iae_std']:.1f}  |  Skip: {metrics['iae_skip']:.1f}  ({metrics['iae_improvement']:+.1f}%)",
+            transform=ax.transAxes, fontsize=7.5,
+            verticalalignment='bottom', fontfamily='monospace',
+            bbox=dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.8),
+        )
 
         ax.set_title(title, fontsize=11, fontweight='bold')
         ax.set_xlabel("Time Step")
@@ -290,11 +299,21 @@ if __name__ == "__main__":
     plt.show()
 
     # ── Summary Table ──
-    print("\n" + "=" * 90)
-    print(f"{'Scenario':<45} {'MAE Std':>10} {'MAE Skip':>10} {'Regret Std':>12} {'Regret Skip':>12}")
-    print("-" * 90)
-    for title, ms, mk, rs, rk in summary_rows:
-        better_mae = "✓" if mk < ms else " "
-        better_reg = "✓" if rk < rs else " "
-        print(f"{title:<45} {ms:>10.4f} {mk:>9.4f}{better_mae} {rs:>12.2f} {rk:>11.2f}{better_reg}")
-    print("=" * 90)
+    print("\n" + "=" * 120)
+    print(f"{'Scenario':<45} {'IAE Std':>9} {'IAE Skip':>9} {'Δ%':>7}"
+          f"  {'ISE Std':>9} {'ISE Skip':>9} {'Δ%':>7}"
+          f"  {'TIAE Std':>9} {'TIAE Skip':>10} {'Δ%':>7}")
+    print("-" * 120)
+    for row in summary_rows:
+        title = row[0]
+        iae_s, iae_k, iae_imp = row[1], row[2], row[3]
+        ise_s, ise_k, ise_imp = row[4], row[5], row[6]
+        tiae_s, tiae_k, tiae_imp = row[7], row[8], row[9]
+
+        def mark(imp):
+            return "✓" if imp > 0 else " "
+
+        print(f"{title:<45} {iae_s:>9.2f} {iae_k:>9.2f} {iae_imp:>+6.1f}%{mark(iae_imp)}"
+              f" {ise_s:>9.2f} {ise_k:>9.2f} {ise_imp:>+6.1f}%{mark(ise_imp)}"
+              f" {tiae_s:>9.2f} {tiae_k:>10.2f} {tiae_imp:>+6.1f}%{mark(tiae_imp)}")
+    print("=" * 120)
