@@ -1,27 +1,31 @@
+# Data and other people's code stay local
+data/
+external/*
+!external/README.md
+
+# Dashboard outputs
+dashboards/saved_runs/
+dashboards/saved_sweeps/
+
 # Environments
 .env
-.venv
+.venv/
 env/
 venv/
-ENV/
-env.bak/
-venv.bak/
 
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
+.pytest_cache/
 
-# IDE / Editor
-.vscode/
-.idea/
-
-# macOS
-.DS_Store
-
-# Data & Archives
+# Archives and databases
 *.zip
 *.tar.gz
-*.csv
+*.tgz
 *.db
 *.sqlite3
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

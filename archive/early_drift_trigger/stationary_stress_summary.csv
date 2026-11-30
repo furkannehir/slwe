@@ -1,0 +1,5 @@
+family,persistence,replicates,total_entries,mean_entries,maximum_entries
+sequential,0.0,5,0,0.0,0
+sequential,0.97,5,124,24.8,27
+short,0.0,5,0,0.0,0
+short,0.97,5,79,15.8,20

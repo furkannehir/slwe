@@ -1,0 +1,5 @@
+stream,delta,runs,total_cuts,mean_cuts,maximum_cuts
+IID,0.01,10,0,0.0,0
+IID,0.1,10,0,0.0,0
+persistent_0.97,0.01,10,119,11.9,15
+persistent_0.97,0.1,10,159,15.9,27

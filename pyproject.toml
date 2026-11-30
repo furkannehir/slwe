@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Only our own tests: archive/ and external/ contain old and third-party test files.
+testpaths = ["tests"]
+pythonpath = ["."]

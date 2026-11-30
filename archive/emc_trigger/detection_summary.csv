@@ -1,0 +1,3 @@
+delay,minimum_skip_gap,median_skip_gap,skip_pairs_le100,drift_fraction,raw_detections,accepted_detections,skips,missed100,missed500,outside100,median_delay100,inside100_rate,outside100_rate
+20,150,400.0,0,0.5489656862745098,121,121,119,8,4,109,24.0,6.0,0.5396039603960396
+50,150,400.0,0,0.5489656862745098,121,121,119,8,4,109,24.0,6.0,0.5396039603960396

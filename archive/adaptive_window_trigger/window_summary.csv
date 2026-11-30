@@ -1,0 +1,4 @@
+detector_id,checks,eligible,significant,median_width,minimum_width,maximum_width
+adaptive_m100_W2000_q0.1,20400,20118,11,2000.0,10,2000
+adaptive_m25_W500_q0.01,20400,20344,2,500.0,10,500
+fixed_m25_W500_q0.01,20400,19714,5,500.0,10,500

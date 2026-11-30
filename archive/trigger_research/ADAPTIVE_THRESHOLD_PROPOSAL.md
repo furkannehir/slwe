@@ -1,0 +1,17 @@
+# Online adaptive threshold: development-only proposal
+
+Development decision before held-out evaluation: {'made_at_utc': '2026-10-09T11:53:47.456516+00:00', 'based_on': 'development only, before heldout freeze', 'proposal_needed': True, 'outside_events_per_1000_total_samples': 28.65619798827701, 'transition_ratio': 1.238833622067568, 'missed_fraction': 0.16969696969696968, 'predefined_rule': 'outside events/1000 >5 OR transition ratio >1.10 OR missed fraction >.25; diagnostic motivation, not proof of false alarms'}.
+
+An adaptive threshold warrants further investigation if this diagnostic rule is met; it is not proven necessary or effective. Outside-window events can reflect legitimate within-activity variation. No adaptive variant is implemented or tuned in this study.
+
+## Proposed modest extension
+
+Use the corrected innovation statistic as a reset-independent monitor. Maintain a past-only reference buffer of up to 1,000 eligible Z values; for a development study, compare a rolling .995 quantile with median+6*MAD, each lower-bounded by the frozen normal/Bonferroni threshold. Compute the current threshold from the buffer before inserting the current statistic. Do not alter lambda, w, m, skip reference, skip distance or resets.
+Maintain a separate monitor history that is not cleared by estimator skips; otherwise threshold sampling becomes conditioned on the intervention. Retain the unchanged estimator lookback/reset eligibility. Do not learn the baseline during a high-statistic episode: freeze threshold updates when Z exceeds the current threshold and quarantine those values until at least 50 subsequent below-threshold observations. Labels and true/reference probabilities are prohibited. These numbers are proposed starting values, not calibrated findings.
+Freezing updates limits drift contamination but cannot guarantee genuine transitions remain detectable. Slow drift can raise the reference quantile; a long burst can freeze an outdated threshold; low empirical variability can suppress rare-event calibration; retaining only low statistics can bias the baseline downward. Include bounded threshold movement, maximum freeze duration and a parallel no-jump shadow statistic as **separate development ablations**, not an elaborate drift classifier. Use injected abrupt and gradual changes plus autocorrelated stationary nulls to quantify the tradeoffs.
+
+## Future study and stricter representation
+
+Use a new untouched subject cohort/dataset for confirmation. Reusing any of these seven subjects after this study must be labeled exploratory. On the new development cohort, predeclare candidate thresholds and a joint full-IAE/transition-delay/event-rate criterion, then freeze once. Do not use Stage 3 held-out outcomes to choose these values.
+For a separate strict representation study, choose one common category count on development subjects, fit one clustering model using only their accelerometer data (with device harmonization/scaling learned there), and freeze its centroids. Predict held-out vectors without clean-sequence refitting. Estimate evaluation empirical references offline only for scoring. Keep this study distinct from PeARL-compatible transductive results; a global representation introduces device/domain shift and different alphabet semantics.
+The proposal addresses potential serial dependence/local scale variation; increasing the threshold alone may improve total IAE while losing adaptation. Publication needs event-free stationary controls, real transitions, rare categories, and subject-level replication.

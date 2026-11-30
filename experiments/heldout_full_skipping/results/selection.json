@@ -1,0 +1,14 @@
+{
+  "HASC": {
+    "w": 80,
+    "theta": 0.175,
+    "rule": "max mean(clean, 20%-noise) pooled PRIAE on subjects 101-104",
+    "development_score_%": 2.577798727656469
+  },
+  "CWRU": {
+    "w": 40,
+    "theta": 0.15,
+    "rule": "max pooled PRIAE on 0/1 HP scenarios",
+    "development_score_%": 3.472620776172673
+  }
+}
