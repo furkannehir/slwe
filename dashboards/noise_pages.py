@@ -103,14 +103,14 @@ def dataset_guide(repo):
     r = repo.load(rid)
     show(state_label_figure(r), rid + "_state_label")
     how_to_read("state_label")
-    if r.dataset == "HASC":
+    if r.dataset in ("HASC", "HAPT"):
         centres = repo.source(rid).extra["centroids"]
         counts = np.bincount(r.observations, minlength=r.k)
         frame = pd.DataFrame(centres, columns=["x", "y", "z"]).round(3)
         frame.insert(0, "Category", [f"C{c}" for c in range(r.k)])
         frame["Distance from origin"] = np.linalg.norm(centres, axis=1).round(3)
         frame["Share of observations"] = [f"{100 * c / counts.sum():.1f}%" for c in counts]
-        st.markdown("**What each HASC category is:** the cluster centre in accelerometer space. Every reading is "
+        st.markdown(f"**What each {r.dataset} category is:** the cluster centre in accelerometer space. Every reading is "
                     "assigned to the closest centre.")
         st.dataframe(frame, hide_index=True, width="stretch")
         st.caption("Units are those of the source files (not declared). A centre describes a typical orientation/"
@@ -142,7 +142,7 @@ def _noisy(dataset, sequence, method, rate, seed):
     if dataset == "Synthetic":
         return clean, seq.observations, flags, None, None, seq.reference
     if method == "signal":
-        raw_clean = _repo().source(f"{sequence}_clean").raw
+        raw_clean = _repo().source(f"{sequence}_clean" if dataset == "HASC" else sequence).raw
         return clean, seq.observations, flags, raw_clean, seq.raw, None
     return clean, seq.observations, flags, None, None, None
 
@@ -244,11 +244,11 @@ def noise_lab(repo):
         dataset = st.selectbox("Dataset", list(DATASETS), key="noise_dataset")
         sources = _sources(repo, dataset)
         sequence = st.selectbox("Recording / seed", list(sources), format_func=sources.get, key="noise_seq_" + dataset)
-        methods = ["signal", "categorical"] if dataset == "HASC" else ["categorical"]
+        methods = ["signal", "categorical"] if dataset in ("HASC", "HAPT") else ["categorical"]
         method = st.radio("Noise mechanism", methods, format_func=METHODS.get, key="noise_method_" + dataset)
         rate = st.slider("Noise rate ω", 0.0, 0.8, HASC_EXPERIMENT_RATE, 0.05, key="noise_rate",
                          help="Share of observations (or HASC raw rows) the noise process disturbs.")
-        seed = int(st.number_input("Noise seed", min_value=0, value=HASC_EXPERIMENT_SEED if dataset == "HASC" else 0,
+        seed = int(st.number_input("Noise seed", min_value=0, value=HASC_EXPERIMENT_SEED if dataset in ("HASC", "HAPT") else 0,
                                    step=1, key="noise_seed_" + dataset, disabled=dataset == "Synthetic",
                                    help="HASC: 261271 with ω=0.20 reproduces the saved noisy recordings exactly. "
                                         "Synthetic noise is tied to the generator seed, as in the benchmark."))

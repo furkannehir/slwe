@@ -1,0 +1,3 @@
+# Only needed to prepare HAPT from the raw downloads (clustering)
+bkmeans==1.3
+scikit-learn>=1.2.2

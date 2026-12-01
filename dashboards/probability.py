@@ -97,14 +97,26 @@ def show_estimates(record, arrays, prefix):
     left, mid, right = st.columns([2, 1, 1])
     components = left.multiselect("States to show", list(range(k)), default=default_components(
         arrays["reference"], arrays["mask"], k), format_func=lambda c: f"C{c}", key=prefix + "prob_states")
-    start = int(mid.number_input("From observation", 0, n - 1, 0, key=prefix + "prob_start"))
-    end = int(right.number_input("To observation", 0, n - 1, min(n - 1, 2999), key=prefix + "prob_end"))
+    scored = np.flatnonzero(arrays["mask"])
+    first = int(scored[0]) if len(scored) else 0
+    start = int(mid.number_input("From observation", 0, n - 1, first, key=prefix + "prob_start",
+                                 help="Starts at the first labelled observation; before it there is no target."))
+    end = int(right.number_input("To observation", 0, n - 1, min(n - 1, first + 2999), key=prefix + "prob_end"))
     if not components:
         st.info("Select at least one state.")
         return
     if start > end:
         st.warning("The start must not exceed the end.")
         return
+    labelled = int(arrays["mask"][start:end + 1].sum())
+    if labelled == 0:
+        later = scored[scored > end]
+        st.info(f"No labelled activity between observations {start:,} and {end:,}, so there is no target to draw "
+                f"(these observations are not scored)."
+                + (f" The next labelled observation is {int(later[0]):,}." if len(later) else ""))
+    elif labelled < end - start + 1:
+        st.caption(f"The target is drawn only where an activity is labelled ({labelled:,} of {end - start + 1:,} "
+                   "observations in this range); unlabelled stretches have no target and are not scored.")
     fig = estimate_figure(record, arrays, components, start, end)
     st.plotly_chart(fig, key=prefix + "prob_chart", config=plot_config(record["run_id"] + "_probabilities"), theme=None)
     how_to_read("estimates")

@@ -6,7 +6,7 @@ exponential forgetting to get there.
 
 ```
 slwe/            the method: SLWE, full/partial skipping, detectors, metrics (IAE, PRIAE, F1), noise
-datasets/        one prepared format for HASC, CWRU, EEG; the synthetic benchmark generator
+datasets/        one prepared format for HASC, HAPT, CWRU, EEG; the synthetic benchmark generator
 experiments/     the paper's experiments, each with run.py, README and small results
 dashboards/      one Streamlit app: Data and Experiments sections
 tests/           equivalence with the original implementation, metrics, datasets
@@ -27,6 +27,13 @@ signals; no clustering is rerun):
 
 ```bash
 .venv/bin/python -m datasets.prepare.from_legacy ~/workspace/Thesis261118/pearl
+```
+
+HAPT is prepared from the UCI download in `data/raw/` (clustering needs the extra packages):
+
+```bash
+.venv/bin/pip install -r requirements-prepare.txt
+.venv/bin/python -m datasets.prepare.hapt data/raw/hapt
 ```
 
 For the SLWE-ALM and Hammer–Yazidi comparisons put their code in `external/` (see `external/README.md`).
@@ -61,6 +68,9 @@ Re-run after the restructuring (30 Nov 2026); every number equals the earlier pr
 | Long-window full skipping, F1 (random timing) | HASC 0.47 (0.24), CWRU 0.33 (0.03), EEG 0.28 (0.29) |
 | HASC 20% noisy recordings regenerated from seed 261271 | identical categories and noise flags (raw signals equal up to ~1e-15 rounding) |
 | Cluster–label relation (Cramér's V) | HASC 0.36, CWRU 0.55, EEG 0.27 |
+
+New since then (`experiments/new_datasets`): with the settings frozen on HASC/CWRU, HAPT +12.68% clean /
++4.87% noisy (59 of 61 recordings improved).
 
 The core estimator is tested against outputs of the original `pearl/skipping.py`,
 `pearl/partial_skipping.py` and the Hellinger gate (`tests/fixtures/`).

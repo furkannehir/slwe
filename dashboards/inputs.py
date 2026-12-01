@@ -18,15 +18,16 @@ import pandas as pd
 import datasets
 from datasets.synthetic import BENCHMARK, make
 
-DATASETS = ("HASC", "CWRU", "EEG Eye State", "Synthetic")
-SOURCE_NAME = {"HASC": "HASC", "CWRU": "CWRU", "EEG Eye State": "EEG", "Synthetic": "Synthetic"}
+DATASETS = ("HASC", "HAPT", "CWRU", "EEG Eye State", "Synthetic")
+SOURCE_NAME = {"HASC": "HASC", "HAPT": "HAPT", "CWRU": "CWRU", "EEG Eye State": "EEG", "Synthetic": "Synthetic"}
 DISPLAY_NAME = {v: k for k, v in SOURCE_NAME.items()}
 TRANSITION_KINDS = {
-    "HASC": "activity_change", "CWRU": "artificial_concatenation",
+    "HASC": "activity_change", "HAPT": "activity_change", "CWRU": "artificial_concatenation",
     "EEG Eye State": "eye_label_transition", "Synthetic": "generating_regime_change",
 }
 REFERENCE_LABELS = {
     "HASC": "Empirical category frequencies of each annotated clean segment, shared by clean and noisy conditions",
+    "HAPT": "Empirical category frequencies of each labelled activity/transition interval of the clean stream",
     "CWRU": "Empirical category frequencies of each source-recording segment",
     "EEG Eye State": "Empirical category frequencies of each eye-label segment. Eye labels do not establish distribution changes.",
     "Synthetic": "Known generating probabilities. Noisy streams keep the clean generating target.",
@@ -36,6 +37,9 @@ DESCRIPTIONS = {
              "time_basis": "Original device timestamps in seconds; origin differs across recordings",
              "raw_units": "Acceleration units not declared; values are unchanged",
              "alignment": "One raw sample per categorical input. Unannotated samples remain visible."},
+    "HAPT": {"sample_rate": "50 Hz (dataset description)", "time_basis": "Sample index / 50",
+             "raw_units": "Acceleration in g", "alignment": "One raw sample per categorical input. Unlabelled "
+                                                             "samples are processed but not scored."},
     "CWRU": {"sample_rate": "Not verified in the selected MAT variables; no physical sampling rate is assumed",
              "time_basis": "Raw and categorical sample indices only",
              "raw_units": "Unconverted MAT drive-end values",

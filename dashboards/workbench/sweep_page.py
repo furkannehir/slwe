@@ -63,14 +63,14 @@ def _rates(text):
 def plan_inputs(repo):
     st.subheader("1 · Data and noise")
     dataset = st.selectbox("Dataset", DATASETS, key="ns_dataset")
-    methods = ["signal", "categorical"] if dataset == "HASC" else ["categorical"]
+    methods = ["signal", "categorical"] if dataset in ("HASC", "HAPT") else ["categorical"]
     method = st.radio("Noise mechanism", methods, format_func=METHODS.get, horizontal=True, key="ns_method_" + dataset)
     st.caption(METHOD_EXPLANATIONS[method])
     if dataset in ("CWRU", "EEG Eye State"):
         st.warning("No noise was added to this dataset in the thesis experiments; this is a hypothetical test.")
     sources = _sequences(repo, dataset)
     defaults = {"HASC": list(sources), "Synthetic": list(sources)[:10], "CWRU": list(sources)[:4],
-                "EEG Eye State": list(sources)}[dataset]
+                "EEG Eye State": list(sources), "HAPT": list(sources)[:6]}[dataset]
     chosen = st.multiselect("Recordings / seeds", list(sources), default=defaults, format_func=sources.get,
                             key="ns_sequences_" + dataset)
     st.caption("Results are pooled over the selected inputs: errors are summed first, then PRIAE is computed, "
@@ -82,7 +82,7 @@ def plan_inputs(repo):
     replicates = int(right.number_input("Noise replicates", 1, 10, 1, key="ns_replicates"))
     right.caption("Each replicate draws a new noise pattern on the same clean data. With 2 or more, the charts show "
                   "±1 standard deviation across replicates.")
-    seed = HASC_EXPERIMENT_SEED if dataset == "HASC" else 0
+    seed = HASC_EXPERIMENT_SEED if dataset in ("HASC", "HAPT") else 0
     if dataset != "Synthetic":
         seed = int(st.number_input("Noise seed", min_value=0, value=seed, step=1, key="ns_seed_" + dataset,
                                    help="Replicate r uses seed + r. HASC: 261271 reproduces the saved 20% noise."))

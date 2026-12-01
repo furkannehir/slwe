@@ -95,9 +95,10 @@ def control_table(frame, keys, repeats):
                               for i in range(repeats)])
         scored = g.harmful.sum() + g.beneficial.sum()
         rows.append({**dict(zip(keys, key)), "PRIAE_%": pooled_priae(g.IAE_SLWE, g.IAE_skipping),
-                     "random_timing_mean_%": random.mean(), "random_timing_best_%": random.max(),
+                     "random_timing_mean_%": random.mean() if repeats else np.nan,
+                     "random_timing_best_%": random.max() if repeats else np.nan,
                      "F1": pooled_f1(g.matched, g.skips_scored, g.changes_scored),
-                     "random_timing_F1": random_f1.mean(),
+                     "random_timing_F1": random_f1.mean() if repeats else np.nan,
                      "skips_per_1000": 1000 * g.skips.sum() / g.observations.sum(),
                      "harmful_share_%": 100 * g.harmful.sum() / scored if scored else np.nan,
                      "improved": int((g.IAE_skipping < g.IAE_SLWE).sum()), "inputs": len(g)})

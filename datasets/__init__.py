@@ -23,8 +23,8 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get("SLWE_DATA", REPO / "data"))
-DATASETS = ("HASC", "CWRU", "EEG", "Synthetic")
-FOLDERS = {"HASC": "hasc", "CWRU": "cwru", "EEG": "eeg"}
+DATASETS = ("HASC", "HAPT", "CWRU", "EEG", "Synthetic")
+FOLDERS = {"HASC": "hasc", "HAPT": "hapt", "CWRU": "cwru", "EEG": "eeg"}
 
 # Segment kinds that count as a change of the underlying distribution.
 # HASC "same_activity_boundary" (two consecutive segments of one activity) does not.

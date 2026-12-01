@@ -39,6 +39,20 @@ DATASETS = {
         "caveats": "Clusters are fitted on the whole recording (not fully online). A label change need not change the "
                    "category frequencies much, and frequencies can drift inside one activity.",
     },
+    "HAPT": {
+        "measured": "A smartphone (Samsung Galaxy S II) on the waist: three acceleration values in g, 50 times per second.",
+        "observation": "One accelerometer reading → one category, prepared exactly like HASC (BKMeans m=4, "
+                       "random_state=0, fitted per recording).",
+        "k": "4–10 per recording, the lowest Davies–Bouldin index (the same search reproduces 15 of HASC's 18 K values).",
+        "labels": "Six activities (walking, upstairs, downstairs, sitting, standing, lying) and six short postural "
+                  "transitions (stand-to-sit, sit-to-lie, …), labelled from video.",
+        "segments": "61 recordings from 30 people, ≈ 6–8 minutes each with about 20 labelled intervals; samples between "
+                    "intervals are unlabelled and not scored.",
+        "reference": "Clean category frequencies inside each labelled interval.",
+        "noise": "No noise in the source. The experiments add the HASC raw-signal noise (20%).",
+        "caveats": "Postural transitions last only 2–5 seconds, so their reference is estimated from few samples. "
+                   "Not used for any tuning: the skipping settings were frozen on HASC and CWRU before it was added.",
+    },
     "CWRU": {
         "measured": "Vibration of an electric motor's drive-end bearing, sampled at a nominal 12 kHz.",
         "observation": "Two consecutive vibration samples → one category: the nearest of 27 saved two-dimensional "
