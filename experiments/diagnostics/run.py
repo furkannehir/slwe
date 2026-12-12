@@ -19,6 +19,17 @@
                           for the category j that changes most: the change size in units of SLWE's own
                           wobble. Small S means a real change hardly stands out from noise.
 
+3. fluctuation    Two direct checks of the dependence measures (λ = 0.99):
+                  tau_direct = measured variance of the SLWE estimate around the segment frequencies, divided by
+                               the independent-observation variance p(1−p)(1−λ)/(1+λ) (segments longer than
+                               BURN + 100, the first BURN observations of each segment skipped);
+                  C_t with the HASC setting (w = 80, θ = 0.175): its median and 95th percentile in stationary
+                               stretches (> 500 observations after a change) and its median in the 200 observations
+                               after a change, and the share of stationary time with C_t >= θ.
+
+Summaries: summary.csv holds means over sequences (Table "cluster_label"); summary_median.csv holds medians
+over sequences (Table "dependence"), so that N_eff = 199 / τ also holds for the summary rows.
+
     python -m experiments.diagnostics.run
 """
 
@@ -104,13 +115,44 @@ def dependence(seq, lam=LAMBDA):
             "S_median": float(np.median(s)) if s else np.nan, "changes": len(changes)}
 
 
+BURN, W, THETA = 300, 80, 0.175
+
+
+def fluctuation(seq, lam=LAMBDA):
+    from slwe import slwe
+    est = slwe(seq.observations, seq.k, lam)
+    num = den = 0.0
+    for s in seq.segments:
+        if s.length <= BURN + 100:
+            continue
+        x = seq.observations[s.start:s.stop]
+        p = np.bincount(x, minlength=seq.k) / len(x)
+        e = est[s.start + BURN:s.stop]
+        num += ((e - p) ** 2).sum()
+        den += len(e) * (p * (1 - p)).sum() * (1 - lam) / (1 + lam)
+    C = np.full(seq.n, np.nan)
+    C[W - 1:] = np.abs(est[W - 1:] - est[:seq.n - W + 1]).max(axis=1)
+    age = np.full(seq.n, np.iinfo(np.int64).max)
+    for t0 in seq.change_times:
+        idx = np.arange(t0, seq.n)
+        age[idx] = np.minimum(age[idx], idx - t0)
+    ok = seq.mask & (np.arange(seq.n) >= 500) & ~np.isnan(C)
+    stat, after = C[ok & (age > 500)], C[ok & (age <= 200)]
+    return {"tau_direct": num / den if den > 0 else np.nan, "C_stationary": stat, "C_after": after}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     c = catalog()
-    rows = []
+    rows, pooled = [], {}
     for r in c[(c.dataset != "Synthetic") & c.condition.isin(["clean", "recorded"])].itertuples():
         seq = load(r.dataset, r.sequence, r.condition)
-        rows.append({"dataset": r.dataset, "sequence": r.sequence, **cluster_label(seq), **dependence(seq)})
+        f = fluctuation(seq)
+        pooled.setdefault(r.dataset, {"C_stationary": [], "C_after": []})
+        pooled[r.dataset]["C_stationary"].append(f["C_stationary"])
+        pooled[r.dataset]["C_after"].append(f["C_after"])
+        rows.append({"dataset": r.dataset, "sequence": r.sequence, **cluster_label(seq), **dependence(seq),
+                     "tau_direct": f["tau_direct"]})
     for seed in (2000, 2001, 2002):
         seq = load("Synthetic", f"seed_{seed}", "clean")
         rows.append({"dataset": "Synthetic", "sequence": seq.sequence, **dependence(seq)})
@@ -118,6 +160,16 @@ def main():
     frame.to_csv(OUT / "per_sequence.csv", index=False)
     summary = frame.groupby("dataset").mean(numeric_only=True)
     summary.to_csv(OUT / "summary.csv")
+    median = frame.groupby("dataset")[["rho1", "rho10", "rho100", "tau", "N_eff", "S_median", "tau_direct"]].median()
+    detector = []
+    for dataset, parts in pooled.items():
+        stat, after = np.concatenate(parts["C_stationary"]), np.concatenate(parts["C_after"])
+        detector.append({"dataset": dataset, "C_stationary_median": np.median(stat),
+                         "C_stationary_p95": np.percentile(stat, 95), "C_after_median": np.median(after),
+                         "stationary_above_theta_pct": 100 * np.mean(stat >= THETA)})
+    median = median.join(pd.DataFrame(detector).set_index("dataset"))
+    median.to_csv(OUT / "summary_median.csv")
+    print(median.round(3).to_string())
     print(summary[["V", "NMI", "win_acc", "win_chance", "majority", "tau", "N_eff", "S_median"]].round(3).to_string())
 
 

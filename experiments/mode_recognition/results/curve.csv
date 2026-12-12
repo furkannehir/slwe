@@ -1,0 +1,793 @@
+dataset,condition,distance,method,k,accuracy_pct
+CWRU,clean,euclidean,random,5,0.0
+CWRU,clean,euclidean,random,10,0.0
+CWRU,clean,euclidean,random,25,0.0
+CWRU,clean,euclidean,random,50,3.6
+CWRU,clean,euclidean,random,75,15.466666666666667
+CWRU,clean,euclidean,random,100,28.05
+CWRU,clean,euclidean,random,150,46.46666666666667
+CWRU,clean,euclidean,random,200,59.15
+CWRU,clean,euclidean,random,300,72.76666666666667
+CWRU,clean,euclidean,random,400,79.575
+CWRU,clean,euclidean,random,500,83.66
+CWRU,clean,euclidean,skipping,5,0.0
+CWRU,clean,euclidean,skipping,10,0.0
+CWRU,clean,euclidean,skipping,25,0.0
+CWRU,clean,euclidean,skipping,50,3.6
+CWRU,clean,euclidean,skipping,75,15.6
+CWRU,clean,euclidean,skipping,100,28.15
+CWRU,clean,euclidean,skipping,150,46.333333333333336
+CWRU,clean,euclidean,skipping,200,59.05
+CWRU,clean,euclidean,skipping,300,72.7
+CWRU,clean,euclidean,skipping,400,79.525
+CWRU,clean,euclidean,skipping,500,83.62
+CWRU,clean,euclidean,slwe,5,0.0
+CWRU,clean,euclidean,slwe,10,0.0
+CWRU,clean,euclidean,slwe,25,0.0
+CWRU,clean,euclidean,slwe,50,3.6
+CWRU,clean,euclidean,slwe,75,15.466666666666667
+CWRU,clean,euclidean,slwe,100,28.05
+CWRU,clean,euclidean,slwe,150,46.46666666666667
+CWRU,clean,euclidean,slwe,200,59.15
+CWRU,clean,euclidean,slwe,300,72.76666666666667
+CWRU,clean,euclidean,slwe,400,79.575
+CWRU,clean,euclidean,slwe,500,83.66
+CWRU,clean,kl,random,5,0.0
+CWRU,clean,kl,random,10,0.0
+CWRU,clean,kl,random,25,0.0
+CWRU,clean,kl,random,50,1.1
+CWRU,clean,kl,random,75,4.133333333333334
+CWRU,clean,kl,random,100,13.6
+CWRU,clean,kl,random,150,30.733333333333334
+CWRU,clean,kl,random,200,42.675
+CWRU,clean,kl,random,300,54.86666666666667
+CWRU,clean,kl,random,400,62.175
+CWRU,clean,kl,random,500,68.71
+CWRU,clean,kl,skipping,5,0.0
+CWRU,clean,kl,skipping,10,0.0
+CWRU,clean,kl,skipping,25,0.0
+CWRU,clean,kl,skipping,50,1.1
+CWRU,clean,kl,skipping,75,4.866666666666666
+CWRU,clean,kl,skipping,100,17.8
+CWRU,clean,kl,skipping,150,34.36666666666667
+CWRU,clean,kl,skipping,200,45.4
+CWRU,clean,kl,skipping,300,56.68333333333333
+CWRU,clean,kl,skipping,400,63.5375
+CWRU,clean,kl,skipping,500,69.8
+CWRU,clean,kl,slwe,5,0.0
+CWRU,clean,kl,slwe,10,0.0
+CWRU,clean,kl,slwe,25,0.0
+CWRU,clean,kl,slwe,50,1.1
+CWRU,clean,kl,slwe,75,4.133333333333334
+CWRU,clean,kl,slwe,100,13.6
+CWRU,clean,kl,slwe,150,30.733333333333334
+CWRU,clean,kl,slwe,200,42.675
+CWRU,clean,kl,slwe,300,54.86666666666667
+CWRU,clean,kl,slwe,400,62.175
+CWRU,clean,kl,slwe,500,68.71
+CWRU,clean,tv,random,5,0.0
+CWRU,clean,tv,random,10,0.0
+CWRU,clean,tv,random,25,0.0
+CWRU,clean,tv,random,50,4.1
+CWRU,clean,tv,random,75,16.0
+CWRU,clean,tv,random,100,27.65
+CWRU,clean,tv,random,150,45.6
+CWRU,clean,tv,random,200,57.95
+CWRU,clean,tv,random,300,71.96666666666667
+CWRU,clean,tv,random,400,78.975
+CWRU,clean,tv,random,500,83.18
+CWRU,clean,tv,skipping,5,0.0
+CWRU,clean,tv,skipping,10,0.0
+CWRU,clean,tv,skipping,25,0.0
+CWRU,clean,tv,skipping,50,4.1
+CWRU,clean,tv,skipping,75,16.266666666666666
+CWRU,clean,tv,skipping,100,27.9
+CWRU,clean,tv,skipping,150,45.766666666666666
+CWRU,clean,tv,skipping,200,58.075
+CWRU,clean,tv,skipping,300,72.05
+CWRU,clean,tv,skipping,400,79.0375
+CWRU,clean,tv,skipping,500,83.23
+CWRU,clean,tv,slwe,5,0.0
+CWRU,clean,tv,slwe,10,0.0
+CWRU,clean,tv,slwe,25,0.0
+CWRU,clean,tv,slwe,50,4.1
+CWRU,clean,tv,slwe,75,16.0
+CWRU,clean,tv,slwe,100,27.65
+CWRU,clean,tv,slwe,150,45.6
+CWRU,clean,tv,slwe,200,57.95
+CWRU,clean,tv,slwe,300,71.96666666666667
+CWRU,clean,tv,slwe,400,78.975
+CWRU,clean,tv,slwe,500,83.18
+EEG,clean,euclidean,random,5,54.08695652173913
+EEG,clean,euclidean,random,10,57.17391304347826
+EEG,clean,euclidean,random,25,64.71103327495622
+EEG,clean,euclidean,random,50,73.49220898258478
+EEG,clean,euclidean,random,75,79.79552715654953
+EEG,clean,euclidean,random,100,83.4789081885856
+EEG,clean,euclidean,random,150,87.22469982847342
+EEG,clean,euclidean,random,200,86.31192660550458
+EEG,clean,euclidean,random,300,76.17277200656098
+EEG,clean,euclidean,random,400,70.00286163971955
+EEG,clean,euclidean,random,500,68.15157338457843
+EEG,clean,euclidean,skipping,5,56.52173913043478
+EEG,clean,euclidean,skipping,10,56.95652173913044
+EEG,clean,euclidean,skipping,25,63.39754816112084
+EEG,clean,euclidean,skipping,50,72.22731439046746
+EEG,clean,euclidean,skipping,75,78.91373801916933
+EEG,clean,euclidean,skipping,100,82.6302729528536
+EEG,clean,euclidean,skipping,150,86.5180102915952
+EEG,clean,euclidean,skipping,200,83.01441677588467
+EEG,clean,euclidean,skipping,300,72.51685802806634
+EEG,clean,euclidean,skipping,400,66.94806123909
+EEG,clean,euclidean,skipping,500,65.73384578429018
+EEG,clean,euclidean,slwe,5,57.391304347826086
+EEG,clean,euclidean,slwe,10,59.130434782608695
+EEG,clean,euclidean,slwe,25,64.62346760070052
+EEG,clean,euclidean,slwe,50,73.51054078826765
+EEG,clean,euclidean,slwe,75,79.80830670926518
+EEG,clean,euclidean,slwe,100,83.07692307692308
+EEG,clean,euclidean,slwe,150,87.03259005145797
+EEG,clean,euclidean,slwe,200,86.29095674967235
+EEG,clean,euclidean,slwe,300,78.0207763805358
+EEG,clean,euclidean,slwe,400,71.85577335813421
+EEG,clean,euclidean,slwe,500,70.03362959404276
+EEG,clean,kl,random,5,69.47826086956522
+EEG,clean,kl,random,10,70.8695652173913
+EEG,clean,kl,random,25,76.23467600700525
+EEG,clean,kl,random,50,79.80751604032997
+EEG,clean,kl,random,75,82.57507987220447
+EEG,clean,kl,random,100,84.9727047146402
+EEG,clean,kl,random,150,87.92109777015438
+EEG,clean,kl,random,200,88.84665792922674
+EEG,clean,kl,random,300,86.8215782759249
+EEG,clean,kl,random,400,81.47517527543282
+EEG,clean,kl,random,500,80.11530146528945
+EEG,clean,kl,skipping,5,65.21739130434783
+EEG,clean,kl,skipping,10,66.95652173913044
+EEG,clean,kl,skipping,25,74.43082311733801
+EEG,clean,kl,skipping,50,79.10174152153988
+EEG,clean,kl,skipping,75,82.30031948881789
+EEG,clean,kl,skipping,100,85.01240694789082
+EEG,clean,kl,skipping,150,89.60548885077186
+EEG,clean,kl,skipping,200,90.74705111402359
+EEG,clean,kl,skipping,300,85.4018589393111
+EEG,clean,kl,skipping,400,78.89540706825011
+EEG,clean,kl,skipping,500,79.13764112418929
+EEG,clean,kl,slwe,5,67.82608695652173
+EEG,clean,kl,slwe,10,70.0
+EEG,clean,kl,slwe,25,75.65674255691769
+EEG,clean,kl,slwe,50,79.65169569202567
+EEG,clean,kl,slwe,75,82.68370607028754
+EEG,clean,kl,slwe,100,85.31017369727047
+EEG,clean,kl,slwe,150,88.1303602058319
+EEG,clean,kl,slwe,200,89.98689384010486
+EEG,clean,kl,slwe,300,91.79879715691635
+EEG,clean,kl,slwe,400,93.31807125482902
+EEG,clean,kl,slwe,500,94.23492673552727
+EEG,clean,tv,random,5,72.6086956521739
+EEG,clean,tv,random,10,73.52173913043478
+EEG,clean,tv,random,25,77.47810858143608
+EEG,clean,tv,random,50,81.79651695692026
+EEG,clean,tv,random,75,85.58466453674122
+EEG,clean,tv,random,100,87.56327543424318
+EEG,clean,tv,random,150,89.59862778730704
+EEG,clean,tv,random,200,89.82437745740498
+EEG,clean,tv,random,300,83.60670676143612
+EEG,clean,tv,random,400,76.59751037344398
+EEG,clean,tv,random,500,74.55921210665386
+EEG,clean,tv,skipping,5,70.43478260869566
+EEG,clean,tv,skipping,10,72.17391304347827
+EEG,clean,tv,skipping,25,76.5323992994746
+EEG,clean,tv,skipping,50,81.30155820348304
+EEG,clean,tv,skipping,75,85.23961661341853
+EEG,clean,tv,skipping,100,87.29528535980148
+EEG,clean,tv,skipping,150,89.02229845626071
+EEG,clean,tv,skipping,200,87.07732634338139
+EEG,clean,tv,skipping,300,78.05722617094952
+EEG,clean,tv,skipping,400,71.42652740020031
+EEG,clean,tv,skipping,500,69.63728080711026
+EEG,clean,tv,slwe,5,68.69565217391305
+EEG,clean,tv,slwe,10,69.1304347826087
+EEG,clean,tv,slwe,25,72.67950963222417
+EEG,clean,tv,slwe,50,78.91842346471127
+EEG,clean,tv,slwe,75,83.57827476038338
+EEG,clean,tv,slwe,100,86.00496277915633
+EEG,clean,tv,slwe,150,88.61063464837049
+EEG,clean,tv,slwe,200,89.85583224115334
+EEG,clean,tv,slwe,300,87.20612356478951
+EEG,clean,tv,slwe,400,82.51538131349263
+EEG,clean,tv,slwe,500,80.09848666826808
+HAPT,clean,euclidean,random,5,6.623376623376622
+HAPT,clean,euclidean,random,10,7.067717996289423
+HAPT,clean,euclidean,random,25,8.838589981447125
+HAPT,clean,euclidean,random,50,12.012987012987011
+HAPT,clean,euclidean,random,75,15.906268553334654
+HAPT,clean,euclidean,random,100,20.33923016204671
+HAPT,clean,euclidean,random,150,29.905009718477647
+HAPT,clean,euclidean,random,200,38.87579271651337
+HAPT,clean,euclidean,random,300,48.836529363192085
+HAPT,clean,euclidean,random,400,54.7922318925596
+HAPT,clean,euclidean,random,500,58.770507180444426
+HAPT,clean,euclidean,skipping,5,16.3265306122449
+HAPT,clean,euclidean,skipping,10,17.263450834879407
+HAPT,clean,euclidean,skipping,25,20.048237476808904
+HAPT,clean,euclidean,skipping,50,23.283858998144712
+HAPT,clean,euclidean,skipping,75,26.677221452602414
+HAPT,clean,euclidean,skipping,100,30.299484607884107
+HAPT,clean,euclidean,skipping,150,39.013731268418084
+HAPT,clean,euclidean,skipping,200,45.77940911240123
+HAPT,clean,euclidean,skipping,300,53.66069751535406
+HAPT,clean,euclidean,skipping,400,58.72699377851982
+HAPT,clean,euclidean,skipping,500,62.06910298380062
+HAPT,clean,euclidean,slwe,5,6.215213358070501
+HAPT,clean,euclidean,slwe,10,6.623376623376624
+HAPT,clean,euclidean,slwe,25,8.34508348794063
+HAPT,clean,euclidean,slwe,50,11.424860853432282
+HAPT,clean,euclidean,slwe,75,15.299079754601227
+HAPT,clean,euclidean,slwe,100,19.72512420485676
+HAPT,clean,euclidean,slwe,150,29.13975797855665
+HAPT,clean,euclidean,slwe,200,38.103037304593244
+HAPT,clean,euclidean,slwe,300,48.22289871816226
+HAPT,clean,euclidean,slwe,400,54.298913074133196
+HAPT,clean,euclidean,slwe,500,58.37429297714077
+HAPT,clean,kl,random,5,7.36734693877551
+HAPT,clean,kl,random,10,7.891465677179963
+HAPT,clean,kl,random,25,9.486827458256029
+HAPT,clean,kl,random,50,12.641929499072358
+HAPT,clean,kl,random,75,17.395111814763503
+HAPT,clean,kl,random,100,22.778381390165762
+HAPT,clean,kl,random,150,33.27525236691955
+HAPT,clean,kl,random,200,42.01516946219576
+HAPT,clean,kl,random,300,51.859426663784284
+HAPT,clean,kl,random,400,57.76049275476764
+HAPT,clean,kl,random,500,61.57055220478571
+HAPT,clean,kl,skipping,5,22.040816326530614
+HAPT,clean,kl,skipping,10,22.838589981447125
+HAPT,clean,kl,skipping,25,25.50278293135436
+HAPT,clean,kl,skipping,50,29.454545454545453
+HAPT,clean,kl,skipping,75,33.280971699980206
+HAPT,clean,kl,skipping,100,36.83057064586526
+HAPT,clean,kl,skipping,150,44.289924133174495
+HAPT,clean,kl,skipping,200,49.74092001423356
+HAPT,clean,kl,skipping,300,56.92748774687869
+HAPT,clean,kl,skipping,400,61.90203565929076
+HAPT,clean,kl,skipping,500,65.10683900983969
+HAPT,clean,kl,slwe,5,6.975881261595547
+HAPT,clean,kl,slwe,10,7.486085343228201
+HAPT,clean,kl,slwe,25,8.927643784786643
+HAPT,clean,kl,slwe,50,11.82003710575139
+HAPT,clean,kl,slwe,75,16.430833168414804
+HAPT,clean,kl,slwe,100,21.765334076240887
+HAPT,clean,kl,slwe,150,32.29794971471566
+HAPT,clean,kl,slwe,200,41.11353211568177
+HAPT,clean,kl,slwe,300,51.13423325406754
+HAPT,clean,kl,slwe,400,57.21308146585518
+HAPT,clean,kl,slwe,500,61.2117644851748
+HAPT,clean,tv,random,5,6.567717996289425
+HAPT,clean,tv,random,10,7.058441558441555
+HAPT,clean,tv,random,25,9.03673469387755
+HAPT,clean,tv,random,50,12.329684601113172
+HAPT,clean,tv,random,75,16.60684246981991
+HAPT,clean,tv,random,100,21.374286112271903
+HAPT,clean,tv,random,150,31.303341902313626
+HAPT,clean,tv,random,200,40.38791317530186
+HAPT,clean,tv,random,300,50.43317397483105
+HAPT,clean,tv,random,400,56.388213594752074
+HAPT,clean,tv,random,500,60.327247230534006
+HAPT,clean,tv,skipping,5,17.19851576994434
+HAPT,clean,tv,skipping,10,18.089053803339517
+HAPT,clean,tv,skipping,25,20.87569573283859
+HAPT,clean,tv,skipping,50,24.458256029684602
+HAPT,clean,tv,skipping,75,28.171383336631703
+HAPT,clean,tv,skipping,100,31.945024840971353
+HAPT,clean,tv,skipping,150,40.66900746128284
+HAPT,clean,tv,skipping,200,47.29489298022413
+HAPT,clean,tv,skipping,300,55.01695768198942
+HAPT,clean,tv,skipping,400,60.09256073416851
+HAPT,clean,tv,skipping,500,63.429916798769334
+HAPT,clean,tv,slwe,5,6.159554730983302
+HAPT,clean,tv,slwe,10,6.595547309833024
+HAPT,clean,tv,slwe,25,8.560296846011132
+HAPT,clean,tv,slwe,50,11.732838589981448
+HAPT,clean,tv,slwe,75,15.969473580051455
+HAPT,clean,tv,slwe,100,20.701119004503877
+HAPT,clean,tv,slwe,150,30.518527807386043
+HAPT,clean,tv,slwe,200,39.59951059961296
+HAPT,clean,tv,slwe,300,49.79250318067285
+HAPT,clean,tv,slwe,400,55.86556413539475
+HAPT,clean,tv,slwe,500,59.90605858792409
+HAPT,noisy 0.2,euclidean,random,5,9.968460111317256
+HAPT,noisy 0.2,euclidean,random,10,10.168831168831169
+HAPT,noisy 0.2,euclidean,random,25,11.1847866419295
+HAPT,noisy 0.2,euclidean,random,50,13.281818181818185
+HAPT,noisy 0.2,euclidean,random,75,16.00781713833366
+HAPT,noisy 0.2,euclidean,random,100,19.559734410549286
+HAPT,noisy 0.2,euclidean,random,150,27.63659163583923
+HAPT,noisy 0.2,euclidean,random,200,35.248721660841625
+HAPT,noisy 0.2,euclidean,random,300,43.12421812150702
+HAPT,noisy 0.2,euclidean,random,400,47.383086373097036
+HAPT,noisy 0.2,euclidean,random,500,50.12613850612987
+HAPT,noisy 0.2,euclidean,skipping,5,16.80890538033395
+HAPT,noisy 0.2,euclidean,skipping,10,17.374768089053802
+HAPT,noisy 0.2,euclidean,skipping,25,19.320964749536177
+HAPT,noisy 0.2,euclidean,skipping,50,22.41929499072356
+HAPT,noisy 0.2,euclidean,skipping,75,25.66173560261231
+HAPT,noisy 0.2,euclidean,skipping,100,28.93346334215536
+HAPT,noisy 0.2,euclidean,skipping,150,36.125775910715404
+HAPT,noisy 0.2,euclidean,skipping,200,41.51567884805678
+HAPT,noisy 0.2,euclidean,skipping,300,47.25150882614566
+HAPT,noisy 0.2,euclidean,skipping,400,50.67770702074015
+HAPT,noisy 0.2,euclidean,skipping,500,52.89375193463967
+HAPT,noisy 0.2,euclidean,slwe,5,9.777365491651206
+HAPT,noisy 0.2,euclidean,slwe,10,9.990723562152134
+HAPT,noisy 0.2,euclidean,slwe,25,10.975881261595548
+HAPT,noisy 0.2,euclidean,slwe,50,12.940630797773656
+HAPT,noisy 0.2,euclidean,slwe,75,15.560063328715614
+HAPT,noisy 0.2,euclidean,slwe,100,19.021219297023727
+HAPT,noisy 0.2,euclidean,slwe,150,26.96783497397956
+HAPT,noisy 0.2,euclidean,slwe,200,34.59095584185153
+HAPT,noisy 0.2,euclidean,slwe,300,42.572464410131374
+HAPT,noisy 0.2,euclidean,slwe,400,46.9321277687843
+HAPT,noisy 0.2,euclidean,slwe,500,49.74908309804988
+HAPT,noisy 0.2,kl,random,5,10.25417439703154
+HAPT,noisy 0.2,kl,random,10,10.383116883116884
+HAPT,noisy 0.2,kl,random,25,11.324675324675324
+HAPT,noisy 0.2,kl,random,50,13.917254174397032
+HAPT,noisy 0.2,kl,random,75,16.941544626954286
+HAPT,noisy 0.2,kl,random,100,20.731299623903052
+HAPT,noisy 0.2,kl,random,150,29.622107969151664
+HAPT,noisy 0.2,kl,random,200,37.09767047365573
+HAPT,noisy 0.2,kl,random,300,45.20350990349892
+HAPT,noisy 0.2,kl,random,400,49.74784109561225
+HAPT,noisy 0.2,kl,random,500,52.66537065350955
+HAPT,noisy 0.2,kl,skipping,5,19.647495361781075
+HAPT,noisy 0.2,kl,skipping,10,20.083487940630796
+HAPT,noisy 0.2,kl,skipping,25,22.155844155844157
+HAPT,noisy 0.2,kl,skipping,50,25.88682745825603
+HAPT,noisy 0.2,kl,skipping,75,29.56659410251336
+HAPT,noisy 0.2,kl,skipping,100,32.906161489529644
+HAPT,noisy 0.2,kl,skipping,150,39.78682049031287
+HAPT,noisy 0.2,kl,skipping,200,44.40967296940273
+HAPT,noisy 0.2,kl,skipping,300,49.840346170611646
+HAPT,noisy 0.2,kl,skipping,400,53.38599687515864
+HAPT,noisy 0.2,kl,skipping,500,55.67212899473778
+HAPT,noisy 0.2,kl,slwe,5,10.148423005565864
+HAPT,noisy 0.2,kl,slwe,10,10.287569573283859
+HAPT,noisy 0.2,kl,slwe,25,11.139146567717995
+HAPT,noisy 0.2,kl,slwe,50,13.523191094619666
+HAPT,noisy 0.2,kl,slwe,75,16.315802493568178
+HAPT,noisy 0.2,kl,slwe,100,19.96378325672099
+HAPT,noisy 0.2,kl,slwe,150,28.788638786130793
+HAPT,noisy 0.2,kl,slwe,200,36.31019405407777
+HAPT,noisy 0.2,kl,slwe,300,44.586122697777604
+HAPT,noisy 0.2,kl,slwe,400,49.246710173784045
+HAPT,noisy 0.2,kl,slwe,500,52.24887204645011
+HAPT,noisy 0.2,tv,random,5,10.435992578849719
+HAPT,noisy 0.2,tv,random,10,10.545454545454543
+HAPT,noisy 0.2,tv,random,25,11.549536178107608
+HAPT,noisy 0.2,tv,random,50,13.95974025974026
+HAPT,noisy 0.2,tv,random,75,17.069067880467053
+HAPT,noisy 0.2,tv,random,100,20.77206667595301
+HAPT,noisy 0.2,tv,random,150,29.144397767885128
+HAPT,noisy 0.2,tv,random,200,36.654577892166174
+HAPT,noisy 0.2,tv,random,300,44.405736906082446
+HAPT,noisy 0.2,tv,random,400,48.620388179751714
+HAPT,noisy 0.2,tv,random,500,51.37584537890798
+HAPT,noisy 0.2,tv,skipping,5,17.82931354359926
+HAPT,noisy 0.2,tv,skipping,10,18.29313543599258
+HAPT,noisy 0.2,tv,skipping,25,20.1113172541744
+HAPT,noisy 0.2,tv,skipping,50,23.473098330241186
+HAPT,noisy 0.2,tv,skipping,75,27.021076588165446
+HAPT,noisy 0.2,tv,skipping,100,30.30691368342852
+HAPT,noisy 0.2,tv,skipping,150,37.535895667439966
+HAPT,noisy 0.2,tv,skipping,200,42.87615342994604
+HAPT,noisy 0.2,tv,skipping,300,48.62867815134687
+HAPT,noisy 0.2,tv,skipping,400,52.03340308761401
+HAPT,noisy 0.2,tv,skipping,500,54.25222073183315
+HAPT,noisy 0.2,tv,slwe,5,10.315398886827458
+HAPT,noisy 0.2,tv,slwe,10,10.380333951762523
+HAPT,noisy 0.2,tv,slwe,25,11.335807050092765
+HAPT,noisy 0.2,tv,slwe,50,13.647495361781075
+HAPT,noisy 0.2,tv,slwe,75,16.612655848011084
+HAPT,noisy 0.2,tv,slwe,100,20.219157728560152
+HAPT,noisy 0.2,tv,slwe,150,28.48203649131607
+HAPT,noisy 0.2,tv,slwe,200,36.022598209106555
+HAPT,noisy 0.2,tv,slwe,300,43.869186633731786
+HAPT,noisy 0.2,tv,slwe,400,48.170501271934526
+HAPT,noisy 0.2,tv,slwe,500,50.99850856869495
+HASC,clean,euclidean,random,5,6.161616161616162
+HASC,clean,euclidean,random,10,6.838383838383838
+HASC,clean,euclidean,random,25,9.466666666666667
+HASC,clean,euclidean,random,50,13.577777777777781
+HASC,clean,euclidean,random,75,17.065319865319864
+HASC,clean,euclidean,random,100,20.84040404040404
+HASC,clean,euclidean,random,150,30.81548821548822
+HASC,clean,euclidean,random,200,39.635858585858585
+HASC,clean,euclidean,random,300,51.81111111111111
+HASC,clean,euclidean,random,400,59.56111111111111
+HASC,clean,euclidean,random,500,64.56
+HASC,clean,euclidean,skipping,5,7.070707070707071
+HASC,clean,euclidean,skipping,10,7.777777777777778
+HASC,clean,euclidean,skipping,25,10.666666666666666
+HASC,clean,euclidean,skipping,50,15.737373737373737
+HASC,clean,euclidean,skipping,75,20.47138047138047
+HASC,clean,euclidean,skipping,100,25.515151515151516
+HASC,clean,euclidean,skipping,150,37.28619528619529
+HASC,clean,euclidean,skipping,200,45.77272727272727
+HASC,clean,euclidean,skipping,300,56.30639730639731
+HASC,clean,euclidean,skipping,400,62.56060606060606
+HASC,clean,euclidean,skipping,500,66.75757575757575
+HASC,clean,euclidean,slwe,5,6.0606060606060606
+HASC,clean,euclidean,slwe,10,6.767676767676767
+HASC,clean,euclidean,slwe,25,9.333333333333334
+HASC,clean,euclidean,slwe,50,13.393939393939394
+HASC,clean,euclidean,slwe,75,16.713804713804713
+HASC,clean,euclidean,slwe,100,20.404040404040405
+HASC,clean,euclidean,slwe,150,30.195286195286194
+HASC,clean,euclidean,slwe,200,39.07070707070707
+HASC,clean,euclidean,slwe,300,51.47811447811448
+HASC,clean,euclidean,slwe,400,59.378787878787875
+HASC,clean,euclidean,slwe,500,64.43232323232323
+HASC,clean,kl,random,5,4.363636363636363
+HASC,clean,kl,random,10,5.202020202020203
+HASC,clean,kl,random,25,8.646464646464647
+HASC,clean,kl,random,50,11.573737373737375
+HASC,clean,kl,random,75,15.069360269360267
+HASC,clean,kl,random,100,19.361616161616165
+HASC,clean,kl,random,150,29.33265993265993
+HASC,clean,kl,random,200,38.192424242424245
+HASC,clean,kl,random,300,52.514478114478116
+HASC,clean,kl,random,400,61.218686868686866
+HASC,clean,kl,random,500,66.70202020202021
+HASC,clean,kl,skipping,5,7.2727272727272725
+HASC,clean,kl,skipping,10,7.97979797979798
+HASC,clean,kl,skipping,25,11.11111111111111
+HASC,clean,kl,skipping,50,15.212121212121213
+HASC,clean,kl,skipping,75,19.67676767676768
+HASC,clean,kl,skipping,100,25.060606060606062
+HASC,clean,kl,skipping,150,37.48821548821549
+HASC,clean,kl,skipping,200,46.292929292929294
+HASC,clean,kl,skipping,300,57.95286195286195
+HASC,clean,kl,skipping,400,64.26010101010101
+HASC,clean,kl,skipping,500,68.57979797979797
+HASC,clean,kl,slwe,5,4.242424242424242
+HASC,clean,kl,slwe,10,4.94949494949495
+HASC,clean,kl,slwe,25,8.282828282828282
+HASC,clean,kl,slwe,50,11.05050505050505
+HASC,clean,kl,slwe,75,14.343434343434344
+HASC,clean,kl,slwe,100,18.515151515151516
+HASC,clean,kl,slwe,150,28.383838383838384
+HASC,clean,kl,slwe,200,37.40909090909091
+HASC,clean,kl,slwe,300,52.14141414141414
+HASC,clean,kl,slwe,400,61.093434343434346
+HASC,clean,kl,slwe,500,66.71313131313131
+HASC,clean,tv,random,5,6.96969696969697
+HASC,clean,tv,random,10,7.333333333333334
+HASC,clean,tv,random,25,9.555555555555555
+HASC,clean,tv,random,50,14.04242424242424
+HASC,clean,tv,random,75,17.20673400673401
+HASC,clean,tv,random,100,20.97171717171717
+HASC,clean,tv,random,150,30.696969696969695
+HASC,clean,tv,random,200,39.892929292929296
+HASC,clean,tv,random,300,52.38754208754209
+HASC,clean,tv,random,400,60.19747474747476
+HASC,clean,tv,random,500,65.15030303030304
+HASC,clean,tv,skipping,5,7.6767676767676765
+HASC,clean,tv,skipping,10,8.080808080808081
+HASC,clean,tv,skipping,25,10.747474747474747
+HASC,clean,tv,skipping,50,16.1010101010101
+HASC,clean,tv,skipping,75,20.59259259259259
+HASC,clean,tv,skipping,100,25.646464646464647
+HASC,clean,tv,skipping,150,37.21885521885522
+HASC,clean,tv,skipping,200,46.06565656565657
+HASC,clean,tv,skipping,300,56.7979797979798
+HASC,clean,tv,skipping,400,63.06060606060606
+HASC,clean,tv,skipping,500,67.2060606060606
+HASC,clean,tv,slwe,5,6.8686868686868685
+HASC,clean,tv,slwe,10,7.2727272727272725
+HASC,clean,tv,slwe,25,9.494949494949495
+HASC,clean,tv,slwe,50,13.919191919191919
+HASC,clean,tv,slwe,75,16.88888888888889
+HASC,clean,tv,slwe,100,20.525252525252526
+HASC,clean,tv,slwe,150,30.02020202020202
+HASC,clean,tv,slwe,200,39.30808080808081
+HASC,clean,tv,slwe,300,52.07070707070707
+HASC,clean,tv,slwe,400,60.07575757575758
+HASC,clean,tv,slwe,500,65.08484848484848
+HASC,noisy 0.2,euclidean,random,5,10.141414141414142
+HASC,noisy 0.2,euclidean,random,10,11.333333333333334
+HASC,noisy 0.2,euclidean,random,25,13.802020202020202
+HASC,noisy 0.2,euclidean,random,50,17.381818181818186
+HASC,noisy 0.2,euclidean,random,75,19.65791245791246
+HASC,noisy 0.2,euclidean,random,100,21.35959595959596
+HASC,noisy 0.2,euclidean,random,150,26.986531986531983
+HASC,noisy 0.2,euclidean,random,200,31.703030303030303
+HASC,noisy 0.2,euclidean,random,300,37.80168350168349
+HASC,noisy 0.2,euclidean,random,400,42.25277777777777
+HASC,noisy 0.2,euclidean,random,500,45.21454545454545
+HASC,noisy 0.2,euclidean,skipping,5,11.11111111111111
+HASC,noisy 0.2,euclidean,skipping,10,12.323232323232324
+HASC,noisy 0.2,euclidean,skipping,25,14.707070707070708
+HASC,noisy 0.2,euclidean,skipping,50,18.141414141414142
+HASC,noisy 0.2,euclidean,skipping,75,20.484848484848484
+HASC,noisy 0.2,euclidean,skipping,100,22.525252525252526
+HASC,noisy 0.2,euclidean,skipping,150,29.063973063973062
+HASC,noisy 0.2,euclidean,skipping,200,34.06565656565657
+HASC,noisy 0.2,euclidean,skipping,300,39.821548821548824
+HASC,noisy 0.2,euclidean,skipping,400,43.638888888888886
+HASC,noisy 0.2,euclidean,skipping,500,46.193939393939395
+HASC,noisy 0.2,euclidean,slwe,5,10.1010101010101
+HASC,noisy 0.2,euclidean,slwe,10,11.313131313131313
+HASC,noisy 0.2,euclidean,slwe,25,13.777777777777779
+HASC,noisy 0.2,euclidean,slwe,50,17.31313131313131
+HASC,noisy 0.2,euclidean,slwe,75,19.5016835016835
+HASC,noisy 0.2,euclidean,slwe,100,21.151515151515152
+HASC,noisy 0.2,euclidean,slwe,150,26.68013468013468
+HASC,noisy 0.2,euclidean,slwe,200,31.333333333333332
+HASC,noisy 0.2,euclidean,slwe,300,37.50841750841751
+HASC,noisy 0.2,euclidean,slwe,400,41.94191919191919
+HASC,noisy 0.2,euclidean,slwe,500,44.95959595959596
+HASC,noisy 0.2,kl,random,5,9.696969696969697
+HASC,noisy 0.2,kl,random,10,10.393939393939394
+HASC,noisy 0.2,kl,random,25,12.222222222222221
+HASC,noisy 0.2,kl,random,50,14.561616161616161
+HASC,noisy 0.2,kl,random,75,16.312457912457912
+HASC,noisy 0.2,kl,random,100,18.23939393939394
+HASC,noisy 0.2,kl,random,150,24.021548821548823
+HASC,noisy 0.2,kl,random,200,29.26060606060606
+HASC,noisy 0.2,kl,random,300,37.17946127946128
+HASC,noisy 0.2,kl,random,400,42.98358585858586
+HASC,noisy 0.2,kl,random,500,47.20020202020202
+HASC,noisy 0.2,kl,skipping,5,9.696969696969697
+HASC,noisy 0.2,kl,skipping,10,10.303030303030303
+HASC,noisy 0.2,kl,skipping,25,12.282828282828282
+HASC,noisy 0.2,kl,skipping,50,14.88888888888889
+HASC,noisy 0.2,kl,skipping,75,16.96969696969697
+HASC,noisy 0.2,kl,skipping,100,19.737373737373737
+HASC,noisy 0.2,kl,skipping,150,26.88888888888889
+HASC,noisy 0.2,kl,skipping,200,32.32828282828283
+HASC,noisy 0.2,kl,skipping,300,39.666666666666664
+HASC,noisy 0.2,kl,skipping,400,44.765151515151516
+HASC,noisy 0.2,kl,skipping,500,48.484848484848484
+HASC,noisy 0.2,kl,slwe,5,9.696969696969697
+HASC,noisy 0.2,kl,slwe,10,10.303030303030303
+HASC,noisy 0.2,kl,slwe,25,12.121212121212121
+HASC,noisy 0.2,kl,slwe,50,14.404040404040405
+HASC,noisy 0.2,kl,slwe,75,16.04040404040404
+HASC,noisy 0.2,kl,slwe,100,17.92929292929293
+HASC,noisy 0.2,kl,slwe,150,23.595959595959595
+HASC,noisy 0.2,kl,slwe,200,28.737373737373737
+HASC,noisy 0.2,kl,slwe,300,36.67003367003367
+HASC,noisy 0.2,kl,slwe,400,42.53787878787879
+HASC,noisy 0.2,kl,slwe,500,46.84444444444444
+HASC,noisy 0.2,tv,random,5,10.16161616161616
+HASC,noisy 0.2,tv,random,10,11.1010101010101
+HASC,noisy 0.2,tv,random,25,13.458585858585858
+HASC,noisy 0.2,tv,random,50,16.97171717171717
+HASC,noisy 0.2,tv,random,75,19.587878787878786
+HASC,noisy 0.2,tv,random,100,21.355555555555558
+HASC,noisy 0.2,tv,random,150,26.985185185185184
+HASC,noisy 0.2,tv,random,200,31.78787878787879
+HASC,noisy 0.2,tv,random,300,38.17878787878788
+HASC,noisy 0.2,tv,random,400,42.76439393939394
+HASC,noisy 0.2,tv,random,500,45.55858585858586
+HASC,noisy 0.2,tv,skipping,5,11.11111111111111
+HASC,noisy 0.2,tv,skipping,10,12.02020202020202
+HASC,noisy 0.2,tv,skipping,25,14.181818181818182
+HASC,noisy 0.2,tv,skipping,50,17.21212121212121
+HASC,noisy 0.2,tv,skipping,75,19.91919191919192
+HASC,noisy 0.2,tv,skipping,100,22.252525252525253
+HASC,noisy 0.2,tv,skipping,150,29.23905723905724
+HASC,noisy 0.2,tv,skipping,200,34.43434343434343
+HASC,noisy 0.2,tv,skipping,300,40.55892255892256
+HASC,noisy 0.2,tv,skipping,400,44.47727272727273
+HASC,noisy 0.2,tv,skipping,500,46.913131313131316
+HASC,noisy 0.2,tv,slwe,5,10.1010101010101
+HASC,noisy 0.2,tv,slwe,10,11.01010101010101
+HASC,noisy 0.2,tv,slwe,25,13.373737373737374
+HASC,noisy 0.2,tv,slwe,50,16.80808080808081
+HASC,noisy 0.2,tv,slwe,75,19.353535353535353
+HASC,noisy 0.2,tv,slwe,100,21.07070707070707
+HASC,noisy 0.2,tv,slwe,150,26.626262626262626
+HASC,noisy 0.2,tv,slwe,200,31.373737373737374
+HASC,noisy 0.2,tv,slwe,300,37.81144781144781
+HASC,noisy 0.2,tv,slwe,400,42.45959595959596
+HASC,noisy 0.2,tv,slwe,500,45.313131313131315
+Synthetic,clean,euclidean,random,5,0.0
+Synthetic,clean,euclidean,random,10,0.43333333333333335
+Synthetic,clean,euclidean,random,25,6.453333333333333
+Synthetic,clean,euclidean,random,50,23.863333333333337
+Synthetic,clean,euclidean,random,75,42.86888888888889
+Synthetic,clean,euclidean,random,100,57.03833333333334
+Synthetic,clean,euclidean,random,150,71.35888888888887
+Synthetic,clean,euclidean,random,200,78.51916666666665
+Synthetic,clean,euclidean,random,300,85.67555555555555
+Synthetic,clean,euclidean,random,400,85.67555555555555
+Synthetic,clean,euclidean,random,500,85.67555555555555
+Synthetic,clean,euclidean,skipping,5,1.3333333333333333
+Synthetic,clean,euclidean,skipping,10,5.0
+Synthetic,clean,euclidean,skipping,25,51.4
+Synthetic,clean,euclidean,skipping,50,75.66666666666667
+Synthetic,clean,euclidean,skipping,75,83.77777777777777
+Synthetic,clean,euclidean,skipping,100,87.83333333333333
+Synthetic,clean,euclidean,skipping,150,91.88888888888889
+Synthetic,clean,euclidean,skipping,200,93.88333333333334
+Synthetic,clean,euclidean,skipping,300,95.92222222222222
+Synthetic,clean,euclidean,skipping,400,95.92222222222222
+Synthetic,clean,euclidean,skipping,500,95.92222222222222
+Synthetic,clean,euclidean,slwe,5,0.0
+Synthetic,clean,euclidean,slwe,10,0.0
+Synthetic,clean,euclidean,slwe,25,0.0
+Synthetic,clean,euclidean,slwe,50,0.0
+Synthetic,clean,euclidean,slwe,75,15.177777777777777
+Synthetic,clean,euclidean,slwe,100,36.333333333333336
+Synthetic,clean,euclidean,slwe,150,57.55555555555556
+Synthetic,clean,euclidean,slwe,200,68.16666666666667
+Synthetic,clean,euclidean,slwe,300,78.77777777777777
+Synthetic,clean,euclidean,slwe,400,78.77777777777777
+Synthetic,clean,euclidean,slwe,500,78.77777777777777
+Synthetic,clean,kl,random,5,0.0
+Synthetic,clean,kl,random,10,0.3666666666666667
+Synthetic,clean,kl,random,25,5.946666666666665
+Synthetic,clean,kl,random,50,22.839999999999996
+Synthetic,clean,kl,random,75,41.33333333333334
+Synthetic,clean,kl,random,100,55.821666666666665
+Synthetic,clean,kl,random,150,70.52444444444443
+Synthetic,clean,kl,random,200,77.89166666666668
+Synthetic,clean,kl,random,300,85.24722222222223
+Synthetic,clean,kl,random,400,85.24722222222223
+Synthetic,clean,kl,random,500,85.24722222222223
+Synthetic,clean,kl,skipping,5,1.3333333333333333
+Synthetic,clean,kl,skipping,10,5.0
+Synthetic,clean,kl,skipping,25,51.4
+Synthetic,clean,kl,skipping,50,75.7
+Synthetic,clean,kl,skipping,75,83.8
+Synthetic,clean,kl,skipping,100,87.85
+Synthetic,clean,kl,skipping,150,91.9
+Synthetic,clean,kl,skipping,200,93.89166666666667
+Synthetic,clean,kl,skipping,300,95.92777777777778
+Synthetic,clean,kl,skipping,400,95.92777777777778
+Synthetic,clean,kl,skipping,500,95.92777777777778
+Synthetic,clean,kl,slwe,5,0.0
+Synthetic,clean,kl,slwe,10,0.0
+Synthetic,clean,kl,slwe,25,0.0
+Synthetic,clean,kl,slwe,50,0.0
+Synthetic,clean,kl,slwe,75,12.311111111111112
+Synthetic,clean,kl,slwe,100,34.083333333333336
+Synthetic,clean,kl,slwe,150,56.05555555555556
+Synthetic,clean,kl,slwe,200,67.04166666666667
+Synthetic,clean,kl,slwe,300,78.02777777777777
+Synthetic,clean,kl,slwe,400,78.02777777777777
+Synthetic,clean,kl,slwe,500,78.02777777777777
+Synthetic,clean,tv,random,5,0.0
+Synthetic,clean,tv,random,10,0.4666666666666667
+Synthetic,clean,tv,random,25,6.520000000000001
+Synthetic,clean,tv,random,50,23.776666666666667
+Synthetic,clean,tv,random,75,42.6
+Synthetic,clean,tv,random,100,56.81500000000001
+Synthetic,clean,tv,random,150,71.21
+Synthetic,clean,tv,random,200,78.40749999999998
+Synthetic,clean,tv,random,300,85.59999999999998
+Synthetic,clean,tv,random,400,85.59999999999998
+Synthetic,clean,tv,random,500,85.59999999999998
+Synthetic,clean,tv,skipping,5,1.3333333333333333
+Synthetic,clean,tv,skipping,10,5.0
+Synthetic,clean,tv,skipping,25,51.4
+Synthetic,clean,tv,skipping,50,75.7
+Synthetic,clean,tv,skipping,75,83.8
+Synthetic,clean,tv,skipping,100,87.85
+Synthetic,clean,tv,skipping,150,91.9
+Synthetic,clean,tv,skipping,200,93.875
+Synthetic,clean,tv,skipping,300,95.91666666666667
+Synthetic,clean,tv,skipping,400,95.91666666666667
+Synthetic,clean,tv,skipping,500,95.91666666666667
+Synthetic,clean,tv,slwe,5,0.0
+Synthetic,clean,tv,slwe,10,0.0
+Synthetic,clean,tv,slwe,25,0.0
+Synthetic,clean,tv,slwe,50,0.0
+Synthetic,clean,tv,slwe,75,15.511111111111111
+Synthetic,clean,tv,slwe,100,36.61666666666667
+Synthetic,clean,tv,slwe,150,57.74444444444445
+Synthetic,clean,tv,slwe,200,68.30833333333334
+Synthetic,clean,tv,slwe,300,78.87222222222222
+Synthetic,clean,tv,slwe,400,78.87222222222222
+Synthetic,clean,tv,slwe,500,78.87222222222222
+Synthetic,noisy 0.2,euclidean,random,5,1.166666666666667
+Synthetic,noisy 0.2,euclidean,random,10,4.850000000000001
+Synthetic,noisy 0.2,euclidean,random,25,25.006666666666668
+Synthetic,noisy 0.2,euclidean,random,50,53.99333333333333
+Synthetic,noisy 0.2,euclidean,random,75,67.6711111111111
+Synthetic,noisy 0.2,euclidean,random,100,75.34500000000001
+Synthetic,noisy 0.2,euclidean,random,150,83.02666666666667
+Synthetic,noisy 0.2,euclidean,random,200,87.045
+Synthetic,noisy 0.2,euclidean,random,300,90.96722222222222
+Synthetic,noisy 0.2,euclidean,random,400,90.96722222222222
+Synthetic,noisy 0.2,euclidean,random,500,90.96722222222222
+Synthetic,noisy 0.2,euclidean,skipping,5,2.3333333333333335
+Synthetic,noisy 0.2,euclidean,skipping,10,11.5
+Synthetic,noisy 0.2,euclidean,skipping,25,50.13333333333333
+Synthetic,noisy 0.2,euclidean,skipping,50,74.13333333333334
+Synthetic,noisy 0.2,euclidean,skipping,75,81.35555555555555
+Synthetic,noisy 0.2,euclidean,skipping,100,85.23333333333333
+Synthetic,noisy 0.2,euclidean,skipping,150,89.16666666666667
+Synthetic,noisy 0.2,euclidean,skipping,200,91.04166666666667
+Synthetic,noisy 0.2,euclidean,skipping,300,93.35
+Synthetic,noisy 0.2,euclidean,skipping,400,93.35
+Synthetic,noisy 0.2,euclidean,skipping,500,93.35
+Synthetic,noisy 0.2,euclidean,slwe,5,0.0
+Synthetic,noisy 0.2,euclidean,slwe,10,0.0
+Synthetic,noisy 0.2,euclidean,slwe,25,0.0
+Synthetic,noisy 0.2,euclidean,slwe,50,0.6666666666666666
+Synthetic,noisy 0.2,euclidean,slwe,75,15.933333333333334
+Synthetic,noisy 0.2,euclidean,slwe,100,35.56666666666667
+Synthetic,noisy 0.2,euclidean,slwe,150,57.044444444444444
+Synthetic,noisy 0.2,euclidean,slwe,200,67.78333333333333
+Synthetic,noisy 0.2,euclidean,slwe,300,78.52222222222223
+Synthetic,noisy 0.2,euclidean,slwe,400,78.52222222222223
+Synthetic,noisy 0.2,euclidean,slwe,500,78.52222222222223
+Synthetic,noisy 0.2,kl,random,5,1.1666666666666667
+Synthetic,noisy 0.2,kl,random,10,4.6
+Synthetic,noisy 0.2,kl,random,25,24.213333333333328
+Synthetic,noisy 0.2,kl,random,50,53.44333333333334
+Synthetic,noisy 0.2,kl,random,75,67.41777777777777
+Synthetic,noisy 0.2,kl,random,100,75.19166666666666
+Synthetic,noisy 0.2,kl,random,150,82.94
+Synthetic,noisy 0.2,kl,random,200,87.00666666666667
+Synthetic,noisy 0.2,kl,random,300,90.95055555555555
+Synthetic,noisy 0.2,kl,random,400,90.95055555555555
+Synthetic,noisy 0.2,kl,random,500,90.95055555555555
+Synthetic,noisy 0.2,kl,skipping,5,3.0
+Synthetic,noisy 0.2,kl,skipping,10,11.166666666666666
+Synthetic,noisy 0.2,kl,skipping,25,48.266666666666666
+Synthetic,noisy 0.2,kl,skipping,50,73.26666666666667
+Synthetic,noisy 0.2,kl,skipping,75,80.86666666666666
+Synthetic,noisy 0.2,kl,skipping,100,84.95
+Synthetic,noisy 0.2,kl,skipping,150,88.8
+Synthetic,noisy 0.2,kl,skipping,200,90.85
+Synthetic,noisy 0.2,kl,skipping,300,93.11111111111111
+Synthetic,noisy 0.2,kl,skipping,400,93.11111111111111
+Synthetic,noisy 0.2,kl,skipping,500,93.11111111111111
+Synthetic,noisy 0.2,kl,slwe,5,0.0
+Synthetic,noisy 0.2,kl,slwe,10,0.0
+Synthetic,noisy 0.2,kl,slwe,25,0.0
+Synthetic,noisy 0.2,kl,slwe,50,0.6333333333333333
+Synthetic,noisy 0.2,kl,slwe,75,15.777777777777779
+Synthetic,noisy 0.2,kl,slwe,100,35.416666666666664
+Synthetic,noisy 0.2,kl,slwe,150,56.94444444444444
+Synthetic,noisy 0.2,kl,slwe,200,67.70833333333333
+Synthetic,noisy 0.2,kl,slwe,300,78.47222222222223
+Synthetic,noisy 0.2,kl,slwe,400,78.47222222222223
+Synthetic,noisy 0.2,kl,slwe,500,78.47222222222223
+Synthetic,noisy 0.2,tv,random,5,1.3000000000000003
+Synthetic,noisy 0.2,tv,random,10,4.9
+Synthetic,noisy 0.2,tv,random,25,25.266666666666673
+Synthetic,noisy 0.2,tv,random,50,54.31333333333333
+Synthetic,noisy 0.2,tv,random,75,67.96444444444445
+Synthetic,noisy 0.2,tv,random,100,75.57166666666667
+Synthetic,noisy 0.2,tv,random,150,83.18
+Synthetic,noisy 0.2,tv,random,200,87.14833333333334
+Synthetic,noisy 0.2,tv,random,300,91.06055555555554
+Synthetic,noisy 0.2,tv,random,400,91.06055555555554
+Synthetic,noisy 0.2,tv,random,500,91.06055555555554
+Synthetic,noisy 0.2,tv,skipping,5,3.0
+Synthetic,noisy 0.2,tv,skipping,10,11.833333333333334
+Synthetic,noisy 0.2,tv,skipping,25,50.666666666666664
+Synthetic,noisy 0.2,tv,skipping,50,74.5
+Synthetic,noisy 0.2,tv,skipping,75,81.6
+Synthetic,noisy 0.2,tv,skipping,100,85.43333333333334
+Synthetic,noisy 0.2,tv,skipping,150,89.26666666666667
+Synthetic,noisy 0.2,tv,skipping,200,91.15
+Synthetic,noisy 0.2,tv,skipping,300,93.47777777777777
+Synthetic,noisy 0.2,tv,skipping,400,93.47777777777777
+Synthetic,noisy 0.2,tv,skipping,500,93.47777777777777
+Synthetic,noisy 0.2,tv,slwe,5,0.0
+Synthetic,noisy 0.2,tv,slwe,10,0.0
+Synthetic,noisy 0.2,tv,slwe,25,0.0
+Synthetic,noisy 0.2,tv,slwe,50,2.1
+Synthetic,noisy 0.2,tv,slwe,75,20.177777777777777
+Synthetic,noisy 0.2,tv,slwe,100,39.18333333333333
+Synthetic,noisy 0.2,tv,slwe,150,59.455555555555556
+Synthetic,noisy 0.2,tv,slwe,200,69.59166666666667
+Synthetic,noisy 0.2,tv,slwe,300,79.72777777777777
+Synthetic,noisy 0.2,tv,slwe,400,79.72777777777777
+Synthetic,noisy 0.2,tv,slwe,500,79.72777777777777
