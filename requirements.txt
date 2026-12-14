@@ -4,3 +4,4 @@ scipy>=1.11
 plotly>=5.20
 streamlit>=1.46
 pytest>=8
+tqdm>=4.66
