@@ -1,0 +1,7 @@
+order,change_TV,method,setting,PRIAE,better,seeds,p_wilcoxon,jumps_per_seq
+1,0.15,FA-SLWE (no schedule),"{'method': 'FA-SLWE (no schedule)', 'w': 103, 'theta': 0.1}",7.0071150109387155,20,20,1.9073486328125e-06,3.25
+1,0.15,FA-SLWE,"{'method': 'FA-SLWE', 'w': 103, 'theta': 0.1, 'lam_slow': 0.999, 'catch_up': 0.1}",18.951596478901433,20,20,1.9073486328125e-06,3.25
+1,0.3,FA-SLWE (no schedule),"{'method': 'FA-SLWE (no schedule)', 'w': 103, 'theta': 0.1}",9.715500355387773,20,20,1.9073486328125e-06,7.35
+1,0.3,FA-SLWE,"{'method': 'FA-SLWE', 'w': 103, 'theta': 0.1, 'lam_slow': 0.995, 'catch_up': None}",25.042146523290146,20,20,1.9073486328125e-06,7.35
+1,0.6,FA-SLWE (no schedule),"{'method': 'FA-SLWE (no schedule)', 'w': 103, 'theta': 0.1}",29.116284273553234,20,20,1.9073486328125e-06,8.4
+1,0.6,FA-SLWE,"{'method': 'FA-SLWE', 'w': 103, 'theta': 0.1, 'lam_slow': 0.995, 'catch_up': None}",41.83483796998462,20,20,1.9073486328125e-06,8.4

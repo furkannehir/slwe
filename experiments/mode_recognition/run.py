@@ -12,8 +12,10 @@ recording come from the same recording.
 
 Distances  euclidean (main, as Oommen & Rueda), tv (total variation),
            kl = KL(fingerprint || estimate) (Tavasoli, Oommen & Yazidi 2019)
-Methods    slwe, skipping (the held-out settings), random (the same number of skips at
-           random times, RANDOM_REPEATS draws, same draws as the held-out experiment)
+Methods    slwe (development-selected λ), skipping = FA-SLWE with the learning-rate schedule
+           (experiments/settings.py), random (the same number of jumps at random times,
+           RANDOM_REPEATS draws). Results of the earlier version (FA-SLWE without schedule,
+           λ = 0.99) are kept in results_v1/.
 Scores     accuracy, macro-F1 (also over the activities only, i.e. without the HAPT
            postural transitions "x_to_y") and adjusted Rand index over the scored observations;
            accuracy over the first k observations after each change (cumulative, as
@@ -34,7 +36,8 @@ import pandas as pd
 from datasets import catalog
 from datasets.synthetic import BENCHMARK
 from experiments.common import LAMBDA, clean_input, noisy_input
-from experiments.heldout_full_skipping.run import SYNTHETIC_PAPER, settings, sources
+from experiments.heldout_full_skipping.run import sources
+from experiments.settings import fa_slwe, slwe_lambda
 from slwe import random_times, run_skipping, slwe
 
 OUT = Path(__file__).resolve().parent / "results"
@@ -55,12 +58,7 @@ def inputs():
 
 
 def setting(dataset):
-    chosen = settings()
-    if dataset == "CWRU":
-        return chosen["CWRU-selected"]
-    if dataset == "Synthetic":
-        return SYNTHETIC_PAPER
-    return chosen["HASC-selected"]
+    return fa_slwe(dataset)
 
 
 def labels_of(seq):
@@ -145,11 +143,13 @@ def _job(args):
     labels, names = labels_of(seq)
     prints = fingerprints(seq, labels, len(names))
     windows = first_k(seq)
-    w, theta = setting(dataset)
-    run = run_skipping(seq.observations, seq.k, LAMBDA, w, theta)
-    estimates = {"slwe": slwe(seq.observations, seq.k, LAMBDA), "skipping": run.estimates}
+    cfg = setting(dataset)
+    w, theta = cfg["w"], cfg["theta"]
+    run = run_skipping(seq.observations, seq.k, **cfg)
+    estimates = {"slwe": slwe(seq.observations, seq.k, slwe_lambda(dataset)), "skipping": run.estimates}
     rng = np.random.default_rng([11, zlib.crc32(str(sequence).encode()), w, int(theta * 1e4)])
-    random = [run_skipping(seq.observations, seq.k, LAMBDA,
+    random = [run_skipping(seq.observations, seq.k, cfg["lam"], w=w, lam_slow=cfg["lam_slow"],
+                           catch_up=cfg["catch_up"],
                            skip_at=random_times(seq.n, len(run.skip_times), w, rng)).estimates
               for _ in range(RANDOM_REPEATS)]
     scored = labels >= 0

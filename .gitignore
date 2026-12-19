@@ -29,3 +29,11 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Intermediate stage outputs (combined files are kept)
+experiments/baselines/results/dev/
+experiments/baselines/results/test/
+experiments/baselines/results/prototype_*/
+experiments/mode_recognition/results_v1/
+experiments/controlled_synthetic/results_v1/runs*.csv
+experiments/controlled_synthetic/results_v1/tuning.csv

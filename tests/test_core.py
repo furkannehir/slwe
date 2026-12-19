@@ -99,3 +99,66 @@ def test_categorical_noise_matches_theory():
     observed = np.bincount(noisy, minlength=4) / len(noisy)
     assert np.allclose(observed, categorical_theory([1, 0, 0, 0], .3, 4)["observed"], atol=.005)
     assert np.all(noisy[flags] != 0)
+
+
+# --- learning-rate schedule -------------------------------------------------
+
+def test_effective_count_matches_jump_weights():
+    from slwe.skipping import effective_count
+    lam = .99
+    for m in (1, 5, 69, 400):
+        w = (1 - lam) * lam ** np.arange(m) / (1 - lam ** m)
+        assert np.isclose(effective_count(lam, m), 1 / np.sum(w ** 2))
+    assert np.isclose(effective_count(lam, None), (1 + lam) / (1 - lam))
+
+
+def test_schedule_is_running_mean_before_first_jump():
+    rng = np.random.default_rng(3)
+    obs = rng.integers(0, 3, 500)
+    run = run_skipping(obs, 3, .99, 40, 2.0, lam_slow=.9999)   # θ > 1: the detector never fires
+    counts = np.cumsum(np.eye(3)[obs], axis=0)
+    assert np.allclose(run.estimates, counts / np.arange(1, 501)[:, None])
+    assert np.allclose(run.detection, slwe(obs, 3, .99))
+
+
+def test_schedule_estimates_stay_on_simplex_and_jumps_match_destination():
+    rng = np.random.default_rng(4)
+    obs = np.r_[rng.choice(4, 1500, p=[.7, .1, .1, .1]), rng.choice(4, 1500, p=[.1, .1, .1, .7])]
+    run = run_skipping(obs, 4, .99, 69, .15, lam_slow=.999, catch_up=.1)
+    assert run.estimates.min() >= -1e-12 and np.allclose(run.estimates.sum(1), 1)
+    assert len(run.skip_times) >= 1
+    for e in run.events:
+        if e.executed:
+            assert np.allclose(run.estimates[e.t], e.p_full)
+
+
+def test_schedule_needs_valid_floor():
+    with pytest.raises(ValueError):
+        run_skipping([0, 1, 2], 3, .99, 10, .1, lam_slow=.9)
+    with pytest.raises(ValueError):
+        run_skipping([0, 1, 2], 3, .99, 10, .1, catch_up=.1)
+
+
+# --- higher order -----------------------------------------------------------
+
+def test_conditional_order0_reproduces_run_skipping():
+    from slwe.higher_order import run_conditional
+    rng = np.random.default_rng(5)
+    obs = np.r_[rng.choice(3, 1200, p=[.6, .3, .1]), rng.choice(3, 1200, p=[.1, .3, .6])]
+    est, _ = run_conditional(obs, 3, 0, .99)
+    assert np.allclose(est[:, 0], slwe(obs, 3, .99))
+    est, jumps = run_conditional(obs, 3, 0, .99, 69, .15)
+    run = run_skipping(obs, 3, .99, 69, .15)
+    assert np.allclose(est[:, 0], run.estimates) and jumps == list(run.skip_times)
+    est, jumps = run_conditional(obs, 3, 0, .99, 69, .15, lam_slow=.999, catch_up=.1)
+    run = run_skipping(obs, 3, .99, 69, .15, lam_slow=.999, catch_up=.1)
+    assert np.allclose(est[:, 0], run.estimates) and jumps == list(run.skip_times)
+
+
+def test_conditional_updates_only_active_context():
+    from slwe.higher_order import run_conditional
+    obs = np.array([0, 1, 1, 2, 0, 0])
+    est, _ = run_conditional(obs, 3, 1, .9)
+    # after observation t=1 (context 0 -> symbol 1) only row 0 has moved
+    assert np.allclose(est[1, 1:], 1 / 3) and not np.allclose(est[1, 0], 1 / 3)
+    assert np.allclose(est.sum(axis=2), 1)
